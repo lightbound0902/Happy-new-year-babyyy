@@ -1,1 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayush ♥ Pohabi — Happy New Year</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #05050a;
+      overflow: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #fff;
+      touch-action: none;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+      padding: 20px 16px 84px;
+      z-index: 2;
+    }
+    .couple {
+      font-size: clamp(13px, 2.4vw, 16px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffbfd9;
+      margin-bottom: 6px;
+      text-shadow: 0 0 12px rgba(255, 95, 160, 0.7);
+    }
+    .title {
+      font-size: clamp(24px, 5vw, 44px);
+      font-weight: 700;
+      color: #ff9ec4;
+      text-shadow: 0 0 18px rgba(255, 79, 139, 0.85), 0 0 40px rgba(255, 140, 190, 0.45);
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: clamp(14px, 2.8vw, 20px);
+      color: #ffd6e7;
+      text-shadow: 0 0 12px rgba(255, 110, 165, 0.7);
+      margin-bottom: 16px;
+    }
+    .msg-box {
+      max-width: 540px;
+      background: rgba(10, 8, 18, 0.48);
+      border: 1px solid rgba(255, 158, 196, 0.28);
+      border-radius: 18px;
+      padding: 15px 19px;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 30px rgba(255, 64, 129, 0.2);
+      line-height: 1.55;
+      font-size: clamp(13px, 2.4vw, 16.5px);
+      color: #fff3f8;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    .msg-box p + p { margin-top: 9px; }
+    .sign {
+      margin-top: 11px;
+      font-weight: 600;
+      color: #ffb8d6;
+    }
+    .music-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(16, 12, 28, 0.85);
+      border: 1px solid rgba(255, 158, 196, 0.35);
+      border-radius: 999px;
+      padding: 8px 16px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+      max-width: calc(100vw - 24px);
+    }
+    .track {
+      font-size: 12.5px;
+      color: #ffe3ef;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+    .yt-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ff4d8d, #ff85b3);
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
 
+  <div class="overlay">
+    <div class="couple">Ayush ♥ Pohabi</div>
+    <div class="title">Happy New Year Sir Ji... 💞😋🎀</div>
+    <div class="subtitle">Wishing you a new year with me 💞</div>
+    <div class="msg-box">
+      <p>Shukriya patiparmeshwar ji hamesha mera khayal rakhne ke liye or mere so jane prr naraz na hone ke liye aap iss duniya ke sabse acche pati ho yawrrr i love you so much babyy ji</p>
+      <p>Aap bhot sundar ho yarr hamesha mere sath rehna bhot pyar karta hu tujhse ladlii.... 💞💋</p>
+      <p class="sign">Sada sada apke rahuga apki arpita (for Pohabi ♥ Ayush) 😅😽😸</p>
+    </div>
+  </div>
+
+  <div class="music-bar">
+    <span class="track">♪ Aise Mujhe Tum Mile</span>
+    <a
+      class="yt-link"
+      href="https://www.youtube.com/results?search_query=Aise+Mujhe+Tum+Mile+song"
+      target="_blank"
+      rel="noopener noreferrer"
+    >▶ Open on YouTube</a>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+
+    let w, h, dpr;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.width = Math.floor(window.innerWidth * dpr);
+      h = canvas.height = Math.floor(window.innerHeight * dpr);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const stars = Array.from({ length: 220 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.6 + 0.4,
+      a: Math.random() * 0.8 + 0.2,
+      tw: Math.random() * 0.03 + 0.01
+    }));
+
+    const constellations = [
+      [[0.10, 0.22], [0.16, 0.18], [0.22, 0.25], [0.19, 0.32]],
+      [[0.78, 0.16], [0.84, 0.21], [0.90, 0.17], [0.87, 0.28]],
+      [[0.12, 0.78], [0.18, 0.84], [0.25, 0.80]],
+      [[0.76, 0.76], [0.83, 0.72], [0.91, 0.82]]
+    ];
+
+    const words = ["AYUSH", "POHABI", "♥", "2027", "PYAR", "∞", "3D"];
+    const points = [];
+    const total = 1150;
+
+    for (let i = 0; i < total; i++) {
+      const t = Math.random() * Math.PI * 2;
+      const layer = Math.pow(Math.random(), 0.45);
+      const x0 = 16 * Math.pow(Math.sin(t), 3);
+      const y0 = -(
+        13 * Math.cos(t) -
+        5 * Math.cos(2 * t) -
+        2 * Math.cos(3 * t) -
+        Math.cos(4 * t)
+      );
+      const zSpread = (Math.random() - 0.5) * 14 * Math.sqrt(Math.max(0.15, layer));
+      const scale = 0.72 + 0.28 * layer;
+
+      points.push({
+        x: x0 * scale,
+        y: y0 * scale,
+        z: zSpread,
+        text: words[i % words.length],
+        hue: 332 + Math.random() * 24,
+        size: 8 + Math.random() * 6
+      });
+    }
+
+    const ring = Array.from({ length: 140 }, (_, i) => ({
+      angle: (i / 140) * Math.PI * 2,
+      rx: 255 + (Math.random() - 0.5) * 24,
+      rz: 85 + (Math.random() - 0.5) * 14,
+      tilt: 0.32,
+      speed: 0.008 + Math.random() * 0.004
+    }));
+
+    let rotY = 0, rotX = 0.08, drag = false, lastX = 0, lastY = 0, boost = 1;
+
+    canvas.addEventListener("pointerdown", (e) => {
+      drag = true; lastX = e.clientX; lastY = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { drag = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      rotY += (e.clientX - lastX) * 0.008;
+      rotX += (e.clientY - lastY) * 0.006;
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    canvas.addEventListener("click", () => {
+      boost = 1.14;
+      setTimeout(() => (boost = 1), 350);
+    });
+
+    function project(x, y, z, fov) {
+      const scale = fov / (fov + z);
+      return { x: x * scale, y: y * scale, scale };
+    }
+
+    let time = 0;
+    function draw() {
+      time += 0.02;
+      if (!drag) rotY += 0.009;
+
+      ctx.fillStyle = "#05050a";
+      ctx.fillRect(0, 0, w, h);
+
+      for (const s of stars) {
+        s.a += Math.sin(time * 2 + s.x * 50) * s.tw * 0.25;
+        ctx.fillStyle = `rgba(255,255,255,${Math.max(0.15, Math.min(0.95, s.a))})`;
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, s.r * dpr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = "rgba(255, 195, 225, 0.22)";
+      ctx.lineWidth = 1 * dpr;
+      for (const line of constellations) {
+        ctx.beginPath();
+        line.forEach(([px, py], idx) => {
+          const sx = px * w, sy = py * h;
+          if (idx === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        });
+        ctx.stroke();
+      }
+
+      const cx = w / 2;
+      const cy = h / 2 - h * 0.03;
+      const pulse = (1 + 0.05 * Math.sin(time * 2.2)) * boost;
+      const baseScale = Math.min(w, h) * 0.0145 * pulse;
+      const fov = Math.min(w, h) * 0.95;
+
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+      const transformed = points.map((p) => {
+        const x = p.x * baseScale, y = p.y * baseScale, z = p.z * baseScale;
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        const y2 = y * cosX - z1 * sinX;
+        const z2 = y * sinX + z1 * cosX;
+        const pr = project(x1, y2, z2 + fov * 0.55, fov);
+        return { sx: cx + pr.x, sy: cy + pr.y, z: z2, scale: pr.scale, text: p.text, hue: p.hue, size: p.size };
+      });
+
+      transformed.sort((a, b) => b.z - a.z);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (const pt of transformed) {
+        const depthAlpha = Math.max(0.18, Math.min(0.95, 0.55 + pt.z / (fov * 0.45)));
+        ctx.font = `${Math.max(8, pt.size * pt.scale * dpr * 0.7)}px monospace`;
+        ctx.fillStyle = `hsla(${pt.hue}, 95%, 72%, ${depthAlpha})`;
+        ctx.fillText(pt.text, pt.sx, pt.sy);
+      }
+
+      for (const r of ring) {
+        r.angle += r.speed;
+        const rx = Math.cos(r.angle) * r.rx * dpr * 0.9;
+        const rz = Math.sin(r.angle) * r.rz * dpr * 0.9;
+        const ry = rz * Math.sin(r.tilt);
+        const pr = project(rx, ry, rz + fov * 0.55, fov);
+        ctx.fillStyle = "rgba(255, 210, 232, 0.78)";
+        ctx.beginPath();
+        ctx.arc(cx + pr.x, cy + pr.y, 1.6 * pr.scale * dpr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
